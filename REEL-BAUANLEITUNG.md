@@ -1,4 +1,4 @@
-# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v3)
+# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v4)
 
 Diese Anleitung gilt für jedes Tool und jede KI, die Reels für dieses Projekt baut. Sie reicht ohne Rückfragen. Wenn eine Regel fehlt oder unklar ist: nicht raten, sondern Jannik fragen.
 
@@ -19,9 +19,9 @@ reels/
 │   ├─ build.py                ← erzeugt index.html (Szenen, Timings, Panels)
 │   ├─ index.html              ← fertige Seite mit GSAP-Timeline
 │   ├─ render.js               ← Bild-für-Bild-Render (Puppeteer + Chrome)
-│   ├─ mix.py                  ← Ton-Mix (Stimme + Claim + Effekte)
+│   ├─ mix3.py                 ← Ton-Mix (Stimme + Claim + reduzierte Effekte, Ziel −14 LUFS)
 │   ├─ gsap.min.js             ← GSAP 3, lokal
-│   ├─ fonts/                  ← Unbounded + Fraunces Italic (lokal, local.css)
+│   ├─ fonts/                  ← Unbounded + Manrope (lokal, local.css)
 │   ├─ sfx/                    ← feste Effekt-Bibliothek (nie neu erzeugen)
 │   ├─ plate.png               ← KI-Plan (Draufsicht) des Reels
 │   ├─ clip/                   ← Einzelbilder des KI-Clips (0001–0151.jpg)
@@ -29,7 +29,7 @@ reels/
 │   ├─ voice.mp3               ← Stimme, schon auf 1,12× beschleunigt
 │   └─ claim.mp3               ← Stempel-Claim „Ehrlich gerechnet.“ (1,12×)
 ├─ stiltest/                   ← Stiltests A/B (nur Referenz)
-└─ wattkumpel-reel01-ostwest-v3.mp4   ← aktuelle Referenz (ruhiger, große Wörter, Logo im Stempel)
+└─ wattkumpel-reel01-ostwest-v4.mp4   ← aktuelle Referenz (Manrope, ruhig, wenig Sounds, Logo im Stempel)
 ```
 
 Neues Reel = neuer Ordner `reels/reelNN-<thema>/`, Inhalt von `reel01-neu/` kopieren, dann anpassen.
@@ -48,8 +48,8 @@ Fertige Datei: `reels/wattkumpel-reelNN-<thema>.mp4`.
 | Akzent für Wörter | Grün `#17955A` (1 Akzentwort pro Szene) |
 | Akzent für Flächen | Mint `#3DDC97` (nur Flächen, Balken, Stempel, Zahlen-Kreise; nie als Textfarbe auf Weiß) |
 | Schrift A (Zeile A) | **Unbounded** 800, VERSALIEN, auto-fit auf max. ~950 px Breite |
-| Schrift B (Zeile B) | **Fraunces Italic** 400, klein geschrieben, endet mit Punkt |
-| Kicker | Unbounded 600, 26 px, Sperrung .22em, Grün, z. B. „MYTHOS ODER WAHRHEIT?“ |
+| Schrift B (Zeile B) | **Manrope** 500 (Akzentwort 600), gerade, klar, dünner als Schrift A, klein geschrieben, endet mit Punkt. **Keine Serifenschrift.** |
+| Kicker | Unbounded 700, 37 px, Sperrung .05em, Grün, z. B. „MYTHOS ODER WAHRHEIT?“ (gut lesbar, nicht klein) |
 | Folgen-Badge | Nachtgrüne Pille oben rechts „1/14“ + Fortschrittsleiste darunter |
 | Quelle | Unbounded 500, 18 px, Grau `#7a8a80`, klein im Bild, immer wenn eine Zahl gezeigt wird |
 | KI-Hinweis | kleine Pille „KI-ILLUSTRATION“ / „KI-CLIP“ im Bild |
@@ -66,7 +66,7 @@ Fremde Farben, Schriften, Logos oder Slogans (auch aus dem Machart-Beispiel) sin
 - **Alles, was eine Information trägt, kommt aus dem Code und nie aus dem Bild:** Module, Zähler, Labels, Sonne, Pfeile, Zahlen, Kompass.
 - Kamera: SVG-Gruppe `#world` mit `translate/scale` (Werte in `cam`), Fahrten langsam (sine/power2).
 - Module: Raster aus Code (`grid()` in build.py), Hindernisse wie Kamine aussparen, Drop-in mit `back.out`.
-- Labels: Plan-Stil (Punkt, Linie zeichnet sich, weiße Box mit Kicker + Fraunces-Zeile).
+- Labels: Plan-Stil (Punkt, Linie zeichnet sich, weiße Box mit Kicker + Manrope-Zeile).
 
 **Prompt-Vorlage KI-Plan** (anpassen, Kernsätze behalten):
 ```
@@ -81,7 +81,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 
 1. **Keine Zahl ohne Quelle.** Jede Zahl im Bild oder im Sprechtext braucht eine belegte Quelle, und die Quelle steht klein im Bild.
 2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, BDEW-Strompreisanalyse, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
-3. Belegte Werte (Stand 18.12.2026, v3):
+3. Belegte Werte (Stand 18.12.2026, v4):
    - PVGIS 5.3, 30° Neigung, 1 kWp, 14 % Verluste, in kWh/kWp/Jahr: Hamburg Süd 979 / Ost 798 / West 784 · Frankfurt 1.074 / 883 / 863 · München 1.130 / 907 / 905. Ost-West liegt damit **19–20 % unter Süd**.
    - BDEW 10/2026: Haushaltsstrom im Schnitt **37,3 ct/kWh** (3.500 kWh/Jahr).
 4. **Keine unbelegten Behauptungen** wie „dauert 10 Minuten“ oder „spart 2.000 €“. Lieber weglassen.
@@ -117,8 +117,10 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 ## 6b. Lesbarkeit und Tempo (Jannik 18.12., 13:40, gilt vor MACHART-REGELN)
 
 - **Ruhiger animieren:** Einflüge 0,65–0,8 s (statt 0,3–0,5 s), Raus 0,35 s. Jeder Text steht nach dem Einflug mindestens 1,2 s ruhig da.
-- **Wenig Text, große Wörter:** pro Szene nur Zeile A (Unbounded, groß) und optional Zeile B (Fraunces, 1–3 Wörter, mind. 88 px). Keine erklärenden Nebensätze und keine Kleintexte wie Beschriftungen mit Einheiten oder Untertitel-Zeilen.
+- **Wenig Text, große Wörter:** pro Szene nur Zeile A (Unbounded, groß) und optional Zeile B (Manrope, 1–3 Wörter, mind. 70 px). Keine erklärenden Nebensätze und keine Kleintexte wie Beschriftungen mit Einheiten oder Untertitel-Zeilen.
 - **Erklären per Animation:** Balken, Zähler, Module, Sonne, Wischer zeigen den Rest. Labels im Plan sind höchstens ein Wort (z. B. „OST“ / „WEST“).
+- **Wenig Effekt-Getöse (Jannik 18.12., 13:57):** keine Bounces, kein Wackeln, keine Sprünge bei Zahlen und Text. Einflüge ruhig: von unten mit expo.out oder von links. Nur der Stempel darf aufprallen.
+- **Sounds sparsam:** höchstens ca. 10 Effekte pro Reel, nur an Schlüsselmomenten (große Zahl, Wischer, Ausblick, Schluss). Keine Whooshes bei jedem Szenenwechsel. Pegel 2 dB leiser als in der Tabelle unten (slam −18, pop −20, tick −22, wisch −22).
 - **Einzige erlaubte Kleinschrift:** die Quelle, so kurz wie möglich („QUELLE: PVGIS (EU)“), dazu Kicker, Badge und KI-Hinweis.
 
 ## 7. Timeline-Aufbau (GSAP)

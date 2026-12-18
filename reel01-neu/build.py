@@ -37,17 +37,17 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 #grid{{position:absolute;inset:0;background-image:linear-gradient(#06211810 1px,transparent 1px),linear-gradient(90deg,#06211810 1px,transparent 1px);background-size:72px 72px}}
 #streak{{position:absolute;top:-200px;left:0;width:160px;height:2400px;background:linear-gradient(90deg,transparent,#3DDC9722,transparent);transform:rotate(18deg)}}
 #ghost{{position:absolute;right:-40px;bottom:120px;font:800 520px/1 Unbounded;color:#06211808;white-space:nowrap}}
-.k{{position:absolute;left:56px;top:166px;font:600 26px Unbounded;letter-spacing:.22em;color:#17955A}}
+.k{{position:absolute;left:56px;top:150px;font:700 37px Unbounded;letter-spacing:.05em;color:#17955A}}
 .badge{{position:absolute;right:56px;top:154px;font:700 24px Unbounded;color:#fff;background:#062118;padding:12px 22px;border-radius:40px}}
 .prog{{position:absolute;right:56px;top:212px;width:150px;height:6px;border-radius:3px;background:#06211822}} .prog i{{display:block;width:10.7%;height:100%;background:#17955A;border-radius:3px}}
-.hl{{position:absolute;left:52px;top:222px;font:800 124px/1.02 Unbounded;color:#062118;letter-spacing:-.02em;white-space:nowrap}}
-.sl{{position:absolute;left:58px;top:352px;font:italic 400 88px/1.05 Fraunces;color:#062118;white-space:nowrap}} .sl em,.hl em{{color:#17955A;font-style:inherit}}
+.hl{{position:absolute;left:52px;top:232px;font:800 124px/1.02 Unbounded;color:#062118;letter-spacing:-.02em;white-space:nowrap}}
+.sl{{position:absolute;left:58px;top:362px;font:500 76px/1.1 Manrope;color:#062118;white-space:nowrap;letter-spacing:-.01em}} .sl em,.hl em{{color:#17955A;font-style:normal;font-weight:600}}
 .m{{display:block;overflow:hidden;padding-bottom:6px}} .m>span{{display:inline-block}}
 .src{{position:absolute;left:58px;font:500 18px Unbounded;letter-spacing:.1em;color:#7a8a80}}
 .ki{{position:absolute;font:600 15px Unbounded;letter-spacing:.12em;color:#fff;background:#06211899;padding:6px 12px;border-radius:20px}}
 .big{{position:absolute;left:0;right:0;text-align:center;font:800 290px/1 Unbounded;color:#062118;letter-spacing:-.04em}}
 .big small{{font-size:150px}}
-.cap{{position:absolute;left:0;right:0;text-align:center;font:italic 400 76px/1.1 Fraunces;color:#062118}} .cap em{{color:#17955A;font-style:italic}}
+.cap{{position:absolute;left:0;right:0;text-align:center;font:500 70px/1.1 Manrope;color:#062118}} .cap em{{color:#17955A;font-style:normal;font-weight:600}}
 .kick{{position:absolute;left:0;right:0;text-align:center;font:700 34px Unbounded;letter-spacing:.18em;color:#17955A}}
 .bar{{position:absolute;left:120px;height:84px;border-radius:20px}}
 .barl{{position:absolute;left:120px;font:700 28px Unbounded;letter-spacing:.08em}}
@@ -61,7 +61,7 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 #ring{{position:absolute;left:506px;top:1110px;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #3DDC97}}
 .photo{{position:absolute;left:70px;right:70px;top:560px;height:1000px;border-radius:40px;overflow:hidden;background:#000}}
 .photo img{{width:100%;height:100%;object-fit:cover}}
-.lab{{font:700 28px Unbounded;letter-spacing:.12em;fill:#062118}} .lab2{{font:italic 400 38px Fraunces;fill:#17955A}}
+.lab{{font:700 28px Unbounded;letter-spacing:.12em;fill:#062118}} .lab2{{font:500 38px Manrope;fill:#17955A}}
 </style></head><body><div id="stage"><div id="card">
 <div id="bg"><div class="blob" id="b1" style="width:700px;height:700px;left:-200px;top:300px;background:#3DDC97"></div><div class="blob" id="b2" style="width:600px;height:600px;right:-200px;top:1100px;background:#17955A"></div><div id="grid"></div><div id="streak"></div><div id="ghost">1/14</div>
 <svg width="1012" height="1852" style="position:absolute;left:0;top:0"><g id="grain">{grain}</g></svg></div>
@@ -157,12 +157,12 @@ const tl=gsap.timeline({{paused:true,onUpdate:applyCam}});
 const show=(sel,t)=>tl.set(sel,{{display:'block'}},t), hide=(sel,t)=>tl.set(sel,{{display:'none'}},t);
 // entrance helpers
 const inRise=(sel,t)=>tl.from(sel+' .m>span',{{yPercent:110,duration:.75,ease:'expo.out'}},t);
-const inDrop=(sel,t)=>tl.from(sel+' .m>span',{{yPercent:-120,duration:.8,ease:'back.out(1.8)'}},t);
-const inSlam=(sel,t)=>tl.from(sel,{{scale:1.7,duration:.45,ease:'power4.out',transformOrigin:'0% 50%'}},t).to(sel,{{scaleY:.9,scaleX:1.04,duration:.06,yoyo:true,repeat:1,transformOrigin:'0% 100%'}},t+.45);
+const inDrop=(sel,t)=>tl.from(sel+' .m>span',{{yPercent:-120,duration:.8,ease:'expo.out'}},t);
+const inSlam=(sel,t)=>tl.from(sel,{{scale:1.25,opacity:0,duration:.6,ease:'expo.out',transformOrigin:'0% 50%'}},t);
 const inSqueeze=(sel,t)=>tl.from(sel,{{scaleX:0,duration:.65,ease:'expo.out',transformOrigin:'0% 50%'}},t);
 const serIn=(sel,t)=>tl.fromTo(sel,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'power2.out'}},t);
 const outUp=(sel,t)=>tl.to(sel+' .m>span',{{yPercent:-110,duration:.35,ease:'power2.in'}},t);
-const outFall=(sel,t)=>tl.to(sel,{{y:260,rotation:6,duration:.3,ease:'power2.in'}},t);
+const outFall=(sel,t)=>tl.to(sel,{{yPercent:-30,opacity:0,duration:.3,ease:'power2.in'}},t);
 // initial display state (frame 0 = S1)
 const ALL='#h3a,#h3,#s3,#h4,#s4,#h6,#s6,#h7,#n2,#n5,#steps,#aus,#out,#photo,#veil,#stamp,#ring,#slogo';
 tl.set(ALL,{{display:'none'}},0).set('#s1',{{clipPath:'inset(0 100% 0 0)'}},0);
@@ -174,7 +174,7 @@ tl.to('#b1',{{x:260,y:-180,duration:DUR,ease:'sine.inOut'}},0).to('#b2',{{x:-240
 serIn('#s1',T.falsch);
 // S2 number
 hide('#plan,#kiPlan,#h1,#s1,#srcPlan',T.klar); show('#n2',T.klar); tl.set('#ghost',{{textContent:'20%'}},T.klar);
-tl.from('#n2 .big',{{scale:2.2,duration:.5,ease:'power4.out'}},T.klar)
+tl.from('#n2 .big',{{yPercent:30,opacity:0,duration:.6,ease:'expo.out'}},T.klar)
   .to(n,{{a:20,duration:.7,ease:'power2.out'}},T.zwanzig-.1)
   .from('#barS',{{width:0,duration:1.1,ease:'power3.out'}},T.zwanzig+.3).from('#barO',{{width:0,duration:1.1,ease:'power3.out'}},T.zwanzig+.7);
 serIn('#n2 .cap',T.zwanzig+.6);
@@ -188,12 +188,12 @@ tl.set('#s3',{{clipPath:'inset(0 100% 0 0)'}},T.aber)
   .fromTo('#sun',{{attr:{{transform:'translate(960,690)'}}}},{{attr:{{transform:'translate(120,690)'}},duration:T.genau-T.aber-.2,ease:'sine.inOut'}},T.aber+.2)
   .fromTo('#sl',{{attr:{{cx:960}}}},{{attr:{{cx:120}},duration:T.genau-T.aber-.2,ease:'sine.inOut'}},T.aber+.2)
   .to('#litR',{{opacity:.25,duration:.4}},T.aber+.2).to('#litR',{{opacity:0,duration:.5}},T.abends-.3).to('#litL',{{opacity:.18,duration:.4}},T.abends-.2)
-  .from('.pvR',{{scale:1.9,opacity:0,y:-40,transformOrigin:'50% 50%',duration:.3,stagger:.045,ease:'back.out(1.8)'}},T.aber+.3)
-  .from('.pvL',{{scale:1.9,opacity:0,y:-40,transformOrigin:'50% 50%',duration:.3,stagger:.025,ease:'back.out(1.8)'}},T.abends-.1)
-  .from('#cntI',{{scale:0,transformOrigin:'50% 50%',duration:.35,ease:'back.out(2)'}},T.aber+.4)
+  .from('.pvR',{{scale:1.3,opacity:0,transformOrigin:'50% 50%',duration:.4,stagger:.045,ease:'power2.out'}},T.aber+.3)
+  .from('.pvL',{{scale:1.3,opacity:0,transformOrigin:'50% 50%',duration:.4,stagger:.025,ease:'power2.out'}},T.abends-.1)
+  .from('#cntI',{{scale:0,transformOrigin:'50% 50%',duration:.45,ease:'power3.out'}},T.aber+.4)
   .to(n,{{m:{nR},duration:{nR}*.045+.3,ease:'none'}},T.aber+.3).to(n,{{m:{nR+nL},duration:{nL}*.025+.3,ease:'none'}},T.abends-.1)
-  .from('#dR',{{scale:0,transformOrigin:'50% 50%',duration:.2}},T.morgens-.2).to('#llR',{{strokeDashoffset:0,duration:.35}},T.morgens-.15).from('#ltR',{{scale:0,transformOrigin:'50% 100%',duration:.4,ease:'back.out(2)'}},T.morgens+.1)
-  .from('#dL',{{scale:0,transformOrigin:'50% 50%',duration:.2}},T.abends).to('#llL',{{strokeDashoffset:0,duration:.35}},T.abends+.05).from('#ltL',{{scale:0,transformOrigin:'50% 100%',duration:.4,ease:'back.out(2)'}},T.abends+.3);
+  .from('#dR',{{scale:0,transformOrigin:'50% 50%',duration:.2}},T.morgens-.2).to('#llR',{{strokeDashoffset:0,duration:.35}},T.morgens-.15).from('#ltR',{{scale:0,transformOrigin:'50% 100%',duration:.45,ease:'power3.out'}},T.morgens+.1)
+  .from('#dL',{{scale:0,transformOrigin:'50% 50%',duration:.2}},T.abends).to('#llL',{{strokeDashoffset:0,duration:.35}},T.abends+.05).from('#ltL',{{scale:0,transformOrigin:'50% 100%',duration:.45,ease:'power3.out'}},T.abends+.3);
 // S4 photo clip
 hide('#plan,#kiPlan,#h3,#s3,#srcPlan',T.genau); show('#photo,#h4,#s4',T.genau); tl.set('#ghost',{{textContent:'☕'}},T.genau);
 tl.fromTo('#photo',{{clipPath:'circle(0% at 50% 50%)'}},{{clipPath:'circle(75% at 50% 50%)',duration:.55,ease:'power3.inOut',immediateRender:false}},T.genau).set('#s4',{{clipPath:'inset(0 100% 0 0)'}},0);
@@ -201,7 +201,7 @@ inRise('#h4',T.genau); serIn('#s4',T.genau+.75);
 tl.to(n,{{f:150,duration:T.und-T.genau,ease:'none'}},T.genau);
 // S5 number
 hide('#photo,#h4,#s4',T.und); show('#n5',T.und); tl.set('#ghost',{{textContent:'ct'}},T.und);
-tl.from('#n5 .big',{{yPercent:-60,duration:.8,ease:'bounce.out'}},T.und)
+tl.from('#n5 .big',{{yPercent:30,opacity:0,duration:.6,ease:'expo.out'}},T.und)
   .to(n,{{c:30,duration:1.4,ease:'power2.out'}},T.dreissig-1.2);
 serIn('#n5 .cap',T.dreissig+.2);
 // S6 vorher/nachher wipe
@@ -213,21 +213,21 @@ tl.set('#s6',{{clipPath:'inset(0 100% 0 0)'}},0).set(cam,{{s:1.12,cx:775,cy:905}
   .to('#wcl',{{attr:{{x:{L0-20},width:{RID-L0+20}}},duration:.9,ease:'power2.inOut'}},T.doppelt-.3)
   .to('#wline',{{attr:{{x1:{L0-20},x2:{L0-20}}},duration:.9,ease:'power2.inOut'}},T.doppelt-.3).set('#wline',{{opacity:0}},T.doppelt+.65)
   .to(n,{{m:{nR+nL},duration:.9,ease:'none'}},T.doppelt-.3)
-  .to('#cntI',{{scale:1.18,transformOrigin:'50% 50%',duration:.15,yoyo:true,repeat:1}},T.doppelt+.6);
+  ;
 inSqueeze('#h6',T.plus+.05); serIn('#s6',T.doppelt+.5);
 // S7 steps
 hide('#plan,#kiPlan,#h6,#s6,#srcPlan',T.also); show('#steps,#h7',T.also); tl.set('#ghost',{{textContent:'3'}},T.also);
 inDrop('#h7',T.also);
 tl.set('#h7',{{top:300}},T.also).from('#p1',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.beide-.1)
-  .from('#p2',{{scaleX:0,transformOrigin:'0% 50%',duration:.7,ease:'expo.out'}},T.schauen-.1)
-  .from('#p3',{{yPercent:-200,duration:.8,ease:'bounce.out'}},T.ertrag-.1);
+  .from('#p2',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.schauen-.1)
+  .from('#p3',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.ertrag-.1);
 // S8 Ausblick
 hide('#steps,#h7',T.morgen); show('#aus',T.morgen); tl.set('#ghost',{{textContent:'2/16'}},T.morgen).set('#ausc',{{clipPath:'inset(0 100% 0 0)'}},0);
-tl.from('#ausk',{{scaleX:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(1.6)'}},T.morgen)
-  .from('#nrw',{{scale:2.4,duration:.3,ease:'power4.in'}},T.nrw-.15).to('#nrw',{{scaleY:.88,duration:.06,yoyo:true,repeat:1,transformOrigin:'50% 100%'}},T.nrw+.15);
+tl.from('#ausk',{{yPercent:60,opacity:0,duration:.5,ease:'expo.out'}},T.morgen)
+  .from('#nrw',{{yPercent:30,opacity:0,duration:.6,ease:'expo.out'}},T.nrw-.1);
 serIn('#ausc',T.staunen);
 // S9 Schluss-Satz
-outFall('#aus',T.schick-.35); hide('#aus',T.schick-.04); show('#out',T.schick-.1); tl.from('#out',{{yPercent:-160,rotation:-4,duration:.55,ease:'bounce.out'}},T.schick-.1);
+outFall('#aus',T.schick-.35); hide('#aus',T.schick-.04); show('#out',T.schick-.1); tl.from('#out',{{yPercent:40,opacity:0,duration:.6,ease:'expo.out'}},T.schick-.1);
 // S10 Stempel
 show('#veil,#ring,#slogo',ST); tl.set('#stamp',{{display:'flex'}},ST);
 tl.fromTo('#veil',{{clipPath:'inset(100% 0 0 0)'}},{{clipPath:'inset(0% 0 0 0)',duration:.25,ease:'power3.out'}},ST)
