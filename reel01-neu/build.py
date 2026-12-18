@@ -23,7 +23,7 @@ K=1.12
 w=lambda t: round(t/K,3)
 TT=dict(falsch=w(1.6),klar=w(2.72),zwanzig=w(4.48),aber=w(7.04),morgens=w(8.32),abends=w(9.2),genau=w(9.84),und=w(11.84),dreissig=w(14.88),plus=w(16.24),doppelt=w(18.0),also=w(19.92),beide=w(20.48),schauen=w(22.12),ertrag=w(23.92),morgen=w(27.12),nrw=w(28.08),staunen=w(29.2),schick=w(31.8),vend=w(33.68))
 ST=TT['vend']+0.35   # stamp start
-DUR=round(ST+2.0+0.35,2)
+DUR=round(ST+2.7+0.35,2)
 print(TT,ST,DUR)
 grain="".join(f'<circle cx="{random.uniform(0,1080):.0f}" cy="{random.uniform(0,1920):.0f}" r="{random.uniform(.5,1.4):.1f}" fill="#062118" opacity=".07"/>' for _ in range(1400))
 html=f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css">
@@ -229,15 +229,15 @@ serIn('#ausc',T.staunen);
 // S9 Schluss-Satz
 outFall('#aus',T.schick-.35); hide('#aus',T.schick-.04); show('#out',T.schick-.1); tl.from('#out',{{yPercent:40,opacity:0,duration:.6,ease:'expo.out'}},T.schick-.1);
 // S10 Stempel
-show('#veil,#ring,#slogo',ST); tl.set('#stamp',{{display:'flex'}},ST);
+show('#veil,#slogo',ST); show('#ring',ST+1.23); tl.set('#stamp',{{display:'flex'}},ST);
 tl.fromTo('#veil',{{clipPath:'inset(100% 0 0 0)'}},{{clipPath:'inset(0% 0 0 0)',duration:.25,ease:'power3.out'}},ST)
-  .fromTo('#stamp',{{scale:2.6,rotation:-12,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:.28,ease:'power4.in'}},ST+.15)
-  .to('#stamp',{{scaleY:.86,scaleX:1.06,duration:.07,yoyo:true,repeat:1}},ST+.43)
-  .fromTo('#slogo',{{scale:.6,opacity:0,y:40}},{{scale:1,opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false}},ST+.6)
-  .fromTo('#ring',{{scale:1,opacity:1}},{{scale:60,opacity:0,duration:.7,ease:'power2.out'}},ST+.43)
-  .to('#card',{{keyframes:[{{x:12}},{{x:-12}},{{x:10,y:6}},{{x:-10,y:-6}},{{x:6}},{{x:0,y:0}}],duration:.36}},ST+.43);
+  .fromTo('#stamp',{{scale:2.6,rotation:-12,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:.28,ease:'power4.in'}},ST+.95)
+  .to('#stamp',{{scaleY:.86,scaleX:1.06,duration:.07,yoyo:true,repeat:1}},ST+1.23)
+  .fromTo('#slogo',{{scale:.6,opacity:0,y:40}},{{scale:1,opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false}},ST+.1)
+  .fromTo('#ring',{{scale:1,opacity:1}},{{scale:60,opacity:0,duration:.7,ease:'power2.out'}},ST+1.23)
+  .to('#card',{{keyframes:[{{x:12}},{{x:-12}},{{x:10,y:6}},{{x:-10,y:-6}},{{x:6}},{{x:0,y:0}}],duration:.36}},ST+1.23);
 // loop back to frame 0 state
-const LB=ST+2.0;
+const LB=ST+2.7;
 hide('#veil,#stamp,#ring,#out,#slogo',LB); show('#plan,#kiPlan,#h1,#srcPlan',LB);
 tl.set('#s1',{{display:'block',clipPath:'inset(0 100% 0 0)'}},LB).set('#ghost',{{textContent:'1/14'}},LB).set(cam,{{s:.55,cx:768,cy:1330}},LB)
   .set('#wc',{{attr:{{r:1100}}}},LB).set('.pv',{{opacity:0}},LB).set('#cntI',{{scale:0}},LB)
@@ -252,4 +252,4 @@ window.__seek=t=>{{tl.seek(t,false);applyCam();
  document.getElementById('grain').setAttribute('transform',`translate(${{(Math.floor(t*30)%7)*3}},${{(Math.floor(t*30)%5)*3}})`);}};
 window.__timelines=[tl]; window.DUR=DUR;
 </script></body></html>'''
-open('/tmp/reel3/index.html','w').write(html)
+open('index.html','w').write(html)

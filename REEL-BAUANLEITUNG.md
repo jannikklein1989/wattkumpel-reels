@@ -1,4 +1,4 @@
-# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v4)
+# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v5)
 
 Diese Anleitung gilt für jedes Tool und jede KI, die Reels für dieses Projekt baut. Sie reicht ohne Rückfragen. Wenn eine Regel fehlt oder unklar ist: nicht raten, sondern Jannik fragen.
 
@@ -27,9 +27,10 @@ reels/
 │   ├─ clip/                   ← Einzelbilder des KI-Clips (0001–0151.jpg)
 │   ├─ assets/img1.png, img2.png ← wiederverwendbare KI-Fotos (Haus, Küche)
 │   ├─ voice.mp3               ← Stimme, schon auf 1,12× beschleunigt
-│   └─ claim.mp3               ← Stempel-Claim „Ehrlich gerechnet.“ (1,12×)
+│   ├─ claim2.mp3              ← PFLICHT-Schluss „Wattkumpel. Ehrlich gerechnet.“ (Jasin, 1,12×, 2,25 s)
+│   └─ claim.mp3               ← veraltet (nur „Ehrlich gerechnet.“)
 ├─ stiltest/                   ← Stiltests A/B (nur Referenz)
-└─ wattkumpel-reel01-ostwest-v4.mp4   ← aktuelle Referenz (Manrope, ruhig, wenig Sounds, Logo im Stempel)
+└─ wattkumpel-reel01-ostwest-v5.mp4   ← aktuelle Referenz (Manrope, ruhig, wenig Sounds, Logo im Stempel, gesprochener Schluss)
 ```
 
 Neues Reel = neuer Ordner `reels/reelNN-<thema>/`, Inhalt von `reel01-neu/` kopieren, dann anpassen.
@@ -81,7 +82,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 
 1. **Keine Zahl ohne Quelle.** Jede Zahl im Bild oder im Sprechtext braucht eine belegte Quelle, und die Quelle steht klein im Bild.
 2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, BDEW-Strompreisanalyse, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
-3. Belegte Werte (Stand 18.12.2026, v4):
+3. Belegte Werte (Stand 18.12.2026, v5):
    - PVGIS 5.3, 30° Neigung, 1 kWp, 14 % Verluste, in kWh/kWp/Jahr: Hamburg Süd 979 / Ost 798 / West 784 · Frankfurt 1.074 / 883 / 863 · München 1.130 / 907 / 905. Ost-West liegt damit **19–20 % unter Süd**.
    - BDEW 10/2026: Haushaltsstrom im Schnitt **37,3 ct/kWh** (3.500 kWh/Jahr).
 4. **Keine unbelegten Behauptungen** wie „dauert 10 Minuten“ oder „spart 2.000 €“. Lieber weglassen.
@@ -99,7 +100,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 - Kurze Sätze (max. ~12 Wörter), 55–70 Wörter für ~30 s.
 - Tags sparsam: nur `[short pause]` vor Ausblick und vor Schluss-Satz.
 - Aufbau: Hook → Problem-Zahl → Lösung → 3 Schritte → Ausblick („Morgen: …“ laut Serienplan) → Schluss-Satz.
-- Claim-Schnipsel „Ehrlich gerechnet.“ ist fest (`claim.mp3`) und wird nicht neu erzeugt.
+- **FESTE REGEL (Jannik 18.12.): Jedes Reel endet gesprochen mit „Wattkumpel. Ehrlich gerechnet.“** Datei `claim2.mp3` (Jasin, 1,12×, 2,25 s; „Wattkumpel“ 0–0,85 s, „Ehrlich“ ab 1,07 s). Fest, nicht neu erzeugen, nicht ins Skript schreiben, nicht umformulieren.
 
 ---
 
@@ -144,7 +145,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 7. Liste „ALSO:“ + 3 nummerierte Pillen, jede exakt auf das gesprochene Wort
 8. Ausblick: „MORGEN · … · 2/16“, großes Wort, Neugier-Zeile
 9. Schluss-Satz-Pille
-10. **Stempel 2,0 s mit Logo:** Schleier zieht hoch, **Logo (kombi-gestapelt, negativ, `logo.svg`) poppt oben ein**, Pille fällt aus scale 2,6 / −12° auf 1 / −4°, Stauchen, Ring-Druckwelle, Bild wackelt 6× um 12 px. Claim-Ton bei t0+0,15, Stempel-Geräusch bei t0+0,43.
+10. **Stempel 2,7 s mit Logo + gesprochenem Schluss:** t0 = Ende Stimme + 0,35 s. Schleier zieht hoch, `claim2.mp3` startet bei t0+0,15. **Logo (kombi-gestapelt, negativ, `logo.svg`) poppt bei t0+0,1 ein = auf „Wattkumpel“.** Pille fällt ab t0+0,95 aus scale 2,6 / −12° auf 1 / −4° und **prallt bei t0+1,23 auf = auf „Ehrlich“**; dort Stauchen, Ring-Druckwelle (Ring erst ab Aufprall sichtbar), Bild wackelt 6× um 12 px, Stempel-Geräusch. Loop bei t0+2,7, Reel-Ende t0+3,05.
 11. **Loop:** zurück auf den Zustand von Bild 0, sodass das letzte Bild Bild 0 entspricht.
 
 ---
@@ -195,7 +196,7 @@ ffmpeg -i ../wattkumpel-reelNN-thema.mp4 -af loudnorm=print_format=summary -f nu
 - [ ] Mindestens 3 Einflug-Typen, keine Fades, Hintergrund bewegt sich durchgehend
 - [ ] Stimme ohne Füllwörter, Text synchron zu den Wort-Zeitmarken
 - [ ] Badge, Ausblick und Schluss-Satz stimmen mit dem Serienplan überein
-- [ ] Stempel 2,0 s + Claim + Stempel-Geräusch, Sound-Logo bei 0 s
+- [ ] Stempel 2,7 s, gesprochen „Wattkumpel. Ehrlich gerechnet.“ (claim2.mp3), Logo auf „Wattkumpel“, Aufprall auf „Ehrlich“, Sound-Logo bei 0 s
 - [ ] −14 LUFS ±1, True Peak ≤ −1,5 dBTP
 - [ ] Higgsfield-Credits ≤ 25 für dieses Reel (notieren)
 - [ ] KI-Hinweis im Bild; beim Posten den KI-Schalter in der App setzen
