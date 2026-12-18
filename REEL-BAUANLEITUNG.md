@@ -161,7 +161,8 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 ## 8. Ton: Sound-Logo, Effekte, Musik
 
 - **Sound-Logo:** bei 0,0 s, −14 dB. Neues Logo (1,8–2,4 s, deutlich hörbar) wird gerade ausgewählt, Kandidaten in `soundlogo/`. Bis dahin `sfx/logo.wav`.
-- **Feste Effekt-Bibliothek** `sfx/` (nie neu erzeugen), feste Pegel: `slam` −16 · `wisch` −20 · `pop` −18 · `tick` (Zähler) −20 · `stempel` −8 dB. Max. 1 Effekt pro 0,3 s, nichts lauter als −8 dB, die Stimme bleibt vorne.
+- **Feste Effekt-Bibliothek** `sfx/` (nie neu erzeugen), feste Pegel (Jannik 18.12., 14:35: 6 dB leiser als vorher): `slam` −24 · `wisch` −28 · `pop` −26 · `tick` (Zähler) −28 · `stempel` −14 dB; Sound-Logo unverändert. Max. 1 Effekt pro 0,3 s, die Stimme bleibt vorne.
+- **Musik (Jannik 18.12.): muss gut hörbar sein.** Musikbett ca. **8 LU unter der Stimme**, sanftes Ducking unter der Stimme (Sidechain ratio 2, attack 40 ms, release 500 ms), Ein-/Ausblende 0,3/0,8 s, Gesamt −14 ±1 LUFS, TP ≤ −1,5 dB. Werkzeug: `reel01-neu/music_mix.py <musik.mp3> <out.wav>`. Quelle/Lizenz: `musik/musik.json` (ElevenLabs Music, Starter-Abo). Stil: modern, dunkel, kein 0815-Jingle.
 - Mix siehe `mix.py`: adelay + volume je Effekt, amix, danach auf **−14 LUFS ±1, True Peak ≤ −1,5 dBTP** bringen (Gain + `alimiter` mit `level=0`, dann messen).
 - **Musik:** nur rechtefrei mit Gewerberecht (z. B. eigener Suno-Track mit Bezahl-Abo). Chart-Songs aus den Apps sind verboten. Pegel −9 dB mit Ducking unter der Stimme. *Quelle noch offen, das entscheidet Jannik.*
 
