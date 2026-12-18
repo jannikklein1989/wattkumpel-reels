@@ -124,6 +124,14 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 - Quelle klein im Bild bei jeder Zahl (`QUELLE: …, Stand`). Im Serienplan Spalte „Beleg geprüft?“ vor dem Posten auf „ja“ (Link + Stand-Datum notieren).
 - Reel 1: Ertrag Ost-West vs. Süd = PVGIS (EU-Kommission, JRC); Strompreis = Destatis, Ø 37,97 ct/kWh im 1. Halbjahr 2026 (https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_345_61243.html). „Fast doppelt so viele Module“ = einfache Geometrie (2 Dachseiten statt 1), keine externe Zahl.
 
+## 5c. Sprach-Kanäle (Russisch, ab 18.12.)
+
+- Gleiche Optik, gleiche Stimme (Jasin, eleven_v4 spricht Russisch), Bildtexte übersetzt. Vorlage: `reel01-ru/` (build.py mit kyrillischen Schriften `fonts/cyr.css`, sonst fallen Unbounded/Manrope auf eine Ersatzschrift zurück).
+- Hook nennt **Deutschland** („… в Германии?“, Kicker „ГЕРМАНИЯ · …“), damit die Reichweite bei Russischsprachigen in Deutschland landet.
+- Russische Wörter sind länger: Headline 96 px statt 124 px, Hook 62 px dreizeilig, Kicker 30 px. Standbilder auf Überlauf prüfen.
+- Claim gesprochen: „Твой Ваттку́мпель. Честно посчитано.“ (claim_ru.mp3), Stempel „ЧЕСТНО ПОСЧИТАНО.“, Logo bleibt.
+- Jede Übersetzung vor dem Posten gegenlesen lassen (Tabelle DE/RU je Reel, z. B. `ru/UEBERSETZUNG-reel01-zum-gegenlesen.md`).
+
 ## 6. CTA- und Serienregeln
 
 - **Schluss-Satz ist NICHT fix.** Er wird je Reel passend formuliert und steht im Serienplan (Spalte „Schluss-Satz / CTA“).
