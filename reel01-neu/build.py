@@ -21,9 +21,9 @@ pvL,nL=grid(L0+6,RID-6,'L'); pvR,nR=grid(RID+6,R1-6,'R')
 print('panels',nL,nR)
 K=1.12
 w=lambda t: round(t/K,3)
-TT=dict(falsch=w(1.6),klar=w(2.72),zwanzig=w(4.48),aber=w(7.04),morgens=w(8.32),abends=w(9.2),genau=w(9.84),und=w(11.84),dreissig=w(14.88),plus=w(16.24),doppelt=w(18.0),also=w(19.92),beide=w(20.48),schauen=w(22.12),ertrag=w(23.92),morgen=w(27.12),nrw=w(28.08),staunen=w(29.2),schick=w(31.8),vend=w(33.68))
+TT=dict(falsch=w(1.92),klar=w(3.6),zwanzig=w(4.48),aber=w(7.04),morgens=w(8.08),abends=w(8.96),genau=w(10.08),und=w(12.56),dreissig=w(14.48),plus=w(15.92),doppelt=w(17.76),also=w(19.28),beide=w(20.08),schauen=w(22.16),ertrag=w(24.08),manchmal=w(26.08),morgen=w(30.72),nrw=w(31.52),staunen=w(33.12),schick=w(35.43),vend=w(37.44))
 ST=TT['vend']+0.35   # stamp start
-DUR=round(ST+2.7+0.35,2)
+DUR=round(ST+3.0+0.35,2)
 print(TT,ST,DUR)
 grain="".join(f'<circle cx="{random.uniform(0,1080):.0f}" cy="{random.uniform(0,1920):.0f}" r="{random.uniform(.5,1.4):.1f}" fill="#062118" opacity=".07"/>' for _ in range(1400))
 html=f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css">
@@ -104,7 +104,7 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 <!-- HEADERS -->
 <div class="k" id="kick">MYTHOS ODER WAHRHEIT?</div><div class="badge">1/14</div><div class="prog"><i></i></div>
 <div class="hl" id="h1"><span class="m"><span>NUR SÜDEN?</span></span></div>
-<div class="sl" id="s1"><span class="m"><span>falsch <em>gedacht.</em></span></span></div>
+<div class="sl" id="s1"><span class="m"><span>stimmt nicht <em>ganz.</em></span></span></div>
 <div class="hl" id="h3a"><span class="m"><span>ABER.</span></span></div>
 <div class="hl" id="h3"><span class="m"><span>MORGENS</span></span></div>
 <div class="sl" id="s3"><span class="m"><span>und <em>abends</em> Strom.</span></span></div>
@@ -129,9 +129,10 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 
 <!-- STEPS -->
 <div id="steps">
-<div class="pill" id="p1" style="top:520px"><b>1</b>Beide Dachseiten checken.</div>
+<div class="pill" id="p1" style="top:520px"><b>1</b>Beide Seiten rechnen lassen.</div>
 <div class="pill" id="p2" style="top:720px"><b>2</b>Schauen, wann du Strom brauchst.</div>
-<div class="pill" id="p3" style="top:920px;font-size:40px"><b>3</b>Ertrag für deine Region rechnen lassen.</div>
+<div class="pill" id="p3" style="top:920px"><b>3</b>Ertrag für deine Region prüfen.</div>
+<div class="cap" id="p4" style="top:1180px;font-size:66px">Manchmal lohnt es<br>sich <em>nicht.</em></div>
 
 </div>
 
@@ -221,6 +222,8 @@ inDrop('#h7',T.also);
 tl.set('#h7',{{top:300}},T.also).from('#p1',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.beide-.1)
   .from('#p2',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.schauen-.1)
   .from('#p3',{{xPercent:-110,duration:.7,ease:'expo.out'}},T.ertrag-.1);
+tl.set('#p4',{{opacity:0}},0);
+tl.fromTo('#p4',{{yPercent:30,opacity:0}},{{yPercent:0,opacity:1,duration:.7,ease:'expo.out',immediateRender:false}},T.manchmal-.05);
 // S8 Ausblick
 hide('#steps,#h7',T.morgen); show('#aus',T.morgen); tl.set('#ghost',{{textContent:'2/16'}},T.morgen).set('#ausc',{{clipPath:'inset(0 100% 0 0)'}},0);
 tl.from('#ausk',{{yPercent:60,opacity:0,duration:.5,ease:'expo.out'}},T.morgen)
@@ -229,15 +232,15 @@ serIn('#ausc',T.staunen);
 // S9 Schluss-Satz
 outFall('#aus',T.schick-.35); hide('#aus',T.schick-.04); show('#out',T.schick-.1); tl.from('#out',{{yPercent:40,opacity:0,duration:.6,ease:'expo.out'}},T.schick-.1);
 // S10 Stempel
-show('#veil,#slogo',ST); show('#ring',ST+1.23); tl.set('#stamp',{{display:'flex'}},ST);
+show('#veil,#slogo',ST); show('#ring',ST+1.56); tl.set('#stamp',{{display:'flex'}},ST);
 tl.fromTo('#veil',{{clipPath:'inset(100% 0 0 0)'}},{{clipPath:'inset(0% 0 0 0)',duration:.25,ease:'power3.out'}},ST)
-  .fromTo('#stamp',{{scale:2.6,rotation:-12,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:.28,ease:'power4.in'}},ST+.95)
-  .to('#stamp',{{scaleY:.86,scaleX:1.06,duration:.07,yoyo:true,repeat:1}},ST+1.23)
-  .fromTo('#slogo',{{scale:.6,opacity:0,y:40}},{{scale:1,opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false}},ST+.1)
-  .fromTo('#ring',{{scale:1,opacity:1}},{{scale:60,opacity:0,duration:.7,ease:'power2.out'}},ST+1.23)
-  .to('#card',{{keyframes:[{{x:12}},{{x:-12}},{{x:10,y:6}},{{x:-10,y:-6}},{{x:6}},{{x:0,y:0}}],duration:.36}},ST+1.23);
+  .fromTo('#stamp',{{scale:2.6,rotation:-12,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:.28,ease:'power4.in'}},ST+1.28)
+  .to('#stamp',{{scaleY:.86,scaleX:1.06,duration:.07,yoyo:true,repeat:1}},ST+1.56)
+  .fromTo('#slogo',{{scale:.6,opacity:0,y:40}},{{scale:1,opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false}},ST+.4)
+  .fromTo('#ring',{{scale:1,opacity:1}},{{scale:60,opacity:0,duration:.7,ease:'power2.out'}},ST+1.56)
+  .to('#card',{{keyframes:[{{x:12}},{{x:-12}},{{x:10,y:6}},{{x:-10,y:-6}},{{x:6}},{{x:0,y:0}}],duration:.36}},ST+1.56);
 // loop back to frame 0 state
-const LB=ST+2.7;
+const LB=ST+3.0;
 hide('#veil,#stamp,#ring,#out,#slogo',LB); show('#plan,#kiPlan,#h1,#srcPlan',LB);
 tl.set('#s1',{{display:'block',clipPath:'inset(0 100% 0 0)'}},LB).set('#ghost',{{textContent:'1/14'}},LB).set(cam,{{s:.55,cx:768,cy:1330}},LB)
   .set('#wc',{{attr:{{r:1100}}}},LB).set('.pv',{{opacity:0}},LB).set('#cntI',{{scale:0}},LB)
