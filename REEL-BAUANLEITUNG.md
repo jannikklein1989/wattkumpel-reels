@@ -1,0 +1,205 @@
+# Reel-Bauanleitung wattkumpel (Stand 18.12.2026)
+
+Diese Anleitung gilt für jedes Tool und jede KI, die Reels für dieses Projekt baut. Sie reicht ohne Rückfragen. Wenn eine Regel fehlt oder unklar ist: nicht raten, sondern Jannik fragen.
+
+**Rangfolge bei Widersprüchen:** 1. diese Datei · 2. `MACHART-REGELN.md` (Animationswerte, Szenenraster) · 3. Vorlage `reel01-neu/` (Look, Code-Aufbau).
+`vorlage/` und `wattkumpel-reel01-ostwest.mp4` sind **veraltet** (alter Look). Nicht als Vorlage nutzen.
+
+---
+
+## 1. Ordnerstruktur
+
+```
+reels/
+├─ REEL-BAUANLEITUNG.md        ← diese Datei
+├─ MACHART-REGELN.md           ← Szenenraster + Animationswerte (nur Machart, keine fremden Farben/Schriften)
+├─ serienplan/
+│   ├─ reel-serienplan-60-tage.xlsx / .csv   ← Was wann kommt (68 Reels)
+├─ reel01-neu/                 ← VORLAGE (Reel „Ost-West“, Mythos 1/14)
+│   ├─ build.py                ← erzeugt index.html (Szenen, Timings, Panels)
+│   ├─ index.html              ← fertige Seite mit GSAP-Timeline
+│   ├─ render.js               ← Bild-für-Bild-Render (Puppeteer + Chrome)
+│   ├─ mix.py                  ← Ton-Mix (Stimme + Claim + Effekte)
+│   ├─ gsap.min.js             ← GSAP 3, lokal
+│   ├─ fonts/                  ← Unbounded + Fraunces Italic (lokal, local.css)
+│   ├─ sfx/                    ← feste Effekt-Bibliothek (nie neu erzeugen)
+│   ├─ plate.png               ← KI-Plan (Draufsicht) des Reels
+│   ├─ clip/                   ← Einzelbilder des KI-Clips (0001–0151.jpg)
+│   ├─ assets/img1.png, img2.png ← wiederverwendbare KI-Fotos (Haus, Küche)
+│   ├─ voice.mp3               ← Stimme, schon auf 1,12× beschleunigt
+│   └─ claim.mp3               ← Stempel-Claim „Ehrlich gerechnet.“ (1,12×)
+├─ stiltest/                   ← Stiltests A/B (nur Referenz)
+└─ wattkumpel-reel01-ostwest-v2.mp4   ← abgenommene Referenz-Fassung
+```
+
+Neues Reel = neuer Ordner `reels/reelNN-<thema>/`, Inhalt von `reel01-neu/` kopieren, dann anpassen.
+Fertige Datei: `reels/wattkumpel-reelNN-<thema>.mp4`.
+
+---
+
+## 2. Look (Design-Tokens)
+
+| Rolle | Wert |
+|---|---|
+| Format | 1080 × 1920, 9:16, 30 fps, 28–42 s |
+| Rahmen | Nachtgrün `#062118` vollflächig bis zum Rand, darin weiße Karte `inset: 34px; border-radius: 56px` |
+| Hintergrund Karte | Weiß `#FFFFFF` |
+| Schrift/Text | Nachtgrün `#062118` |
+| Akzent für Wörter | Grün `#17955A` (1 Akzentwort pro Szene) |
+| Akzent für Flächen | Mint `#3DDC97` (nur Flächen, Balken, Stempel, Zahlen-Kreise; nie als Textfarbe auf Weiß) |
+| Schrift A (Zeile A) | **Unbounded** 800, VERSALIEN, auto-fit auf max. ~950 px Breite |
+| Schrift B (Zeile B) | **Fraunces Italic** 400, klein geschrieben, endet mit Punkt |
+| Kicker | Unbounded 600, 26 px, Sperrung .22em, Grün, z. B. „MYTHOS ODER WAHRHEIT?“ |
+| Folgen-Badge | Nachtgrüne Pille oben rechts „1/14“ + Fortschrittsleiste darunter |
+| Quelle | Unbounded 500, 18 px, Grau `#7a8a80`, klein im Bild, immer wenn eine Zahl gezeigt wird |
+| KI-Hinweis | kleine Pille „KI-ILLUSTRATION“ / „KI-CLIP“ im Bild |
+| Fotos/Clips | im Fenster mit weißem Rand (abgerundet 40 px), nie randlos |
+| Stempel | Mint-Pille „EHRLICH GERECHNET.“ auf nachtgrünem Schleier |
+
+Fremde Farben, Schriften, Logos oder Slogans (auch aus dem Machart-Beispiel) sind verboten.
+
+---
+
+## 3. Grafik-Stil „B“: KI-Plan + Code (entschieden 18.12.)
+
+- Basis ist ein **KI-Plan in Draufsicht** im Stil eines Landschaftsarchitektur-Plans: sehr detailliert, mit Ziegeln, Bäumen, Schatten und Rasenstreifen. Erzeugt mit Higgsfield `seedream_5_5`, 9:16 (1,5 Credits).
+- **Alles, was eine Information trägt, kommt aus dem Code und nie aus dem Bild:** Module, Zähler, Labels, Sonne, Pfeile, Zahlen, Kompass.
+- Kamera: SVG-Gruppe `#world` mit `translate/scale` (Werte in `cam`), Fahrten langsam (sine/power2).
+- Module: Raster aus Code (`grid()` in build.py), Hindernisse wie Kamine aussparen, Drop-in mit `back.out`.
+- Labels: Plan-Stil (Punkt, Linie zeichnet sich, weiße Box mit Kicker + Fraunces-Zeile).
+
+**Prompt-Vorlage KI-Plan** (anpassen, Kernsätze behalten):
+```
+Modern digital landscape architecture plan rendering, strict orthographic top-down view from directly above, north is up, of a German single-family house on a rectangular plot, clean professional presentation style like a competition board. The house roof seen from directly above: a simple gable roof with ONE straight ridge running exactly vertically through the middle, a plain left roof half and a plain right roof half of equal size, both completely covered with detailed individual anthracite clay roof tiles in neat rows, absolutely no skylights, no roof windows, no dormers, no solar panels, only one small brick chimney. Around: terrace, wooden deck, stepping-stone path, lawn with mowing stripes, large deciduous trees with fine branch structure, shrubs, grasses, perennial beds, soft realistic shadows. Highly detailed, white background around the plot, crisp thin lines, natural greens, no text, no labels, no people, no cars.
+```
+
+**Plan-Prüfung vor dem Einsatz (Pflicht):** Norden oben · Dachachse passt zum Thema · keine Schrift · keine Fantasie-Elemente (Dachfenster, Doppel-Kamine, schiefe Geometrie). Ist etwas falsch, neu erzeugen. Danach die Dachkoordinaten (L0, RID, R1, T, B, Hindernisse) per Gitter-Ausschnitt messen und in `build.py` eintragen.
+
+---
+
+## 4. Datenregeln (Pflicht)
+
+1. **Keine Zahl ohne Quelle.** Jede Zahl im Bild oder im Sprechtext braucht eine belegte Quelle, und die Quelle steht klein im Bild.
+2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, BDEW-Strompreisanalyse, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
+3. Belegte Werte (Stand 18.12.2026):
+   - PVGIS 5.3, 30° Neigung, 1 kWp, 14 % Verluste, in kWh/kWp/Jahr: Hamburg Süd 979 / Ost 798 / West 784 · Frankfurt 1.074 / 883 / 863 · München 1.130 / 907 / 905. Ost-West liegt damit **19–20 % unter Süd**.
+   - BDEW 10/2026: Haushaltsstrom im Schnitt **37,3 ct/kWh** (3.500 kWh/Jahr).
+4. **Keine unbelegten Behauptungen** wie „dauert 10 Minuten“ oder „spart 2.000 €“. Lieber weglassen.
+5. **Hersteller-Folgen:** gute Hersteller hervorheben, andere nicht schlechtreden. Nur belegte Muster mit Quelle.
+6. **„Probier's selbst (Website)“-Folgen** erst bauen, wenn das Feature live ist. Nur echte Screen-Recordings, keine abweichenden Mockups.
+7. Zahlen im Bild als Ziffern, im Sprechtext ausgeschrieben.
+
+---
+
+## 5. Stimme und Skript
+
+- ElevenLabs, Modell `eleven_v4`, Stimme **Jasin** `k3kyDWWXxmwnxRm4FoHH`, 1 Take.
+- Danach mit ffmpeg auf **1,12×** beschleunigen: `ffmpeg -i raw.mp3 -af atempo=1.12 voice.mp3`. Die Wort-Zeitmarken von ElevenLabs werden **durch 1,12 geteilt**, das sind dann die Szenen-Timings.
+- Ton: per Du, locker, ehrlich, wie ein erfahrener Typ aus der PV-Branche. **Keine Füllwörter** („ne?“, „ähm“, „halt“, „bla bla“). Kein Werbeton.
+- Kurze Sätze (max. ~12 Wörter), 55–70 Wörter für ~30 s.
+- Tags sparsam: nur `[short pause]` vor Ausblick und vor Schluss-Satz.
+- Aufbau: Hook → Problem-Zahl → Lösung → 3 Schritte → Ausblick („Morgen: …“ laut Serienplan) → Schluss-Satz.
+- Claim-Schnipsel „Ehrlich gerechnet.“ ist fest (`claim.mp3`) und wird nicht neu erzeugt.
+
+---
+
+## 6. CTA- und Serienregeln
+
+- **Schluss-Satz ist NICHT fix.** Er wird je Reel passend formuliert und steht im Serienplan (Spalte „Schluss-Satz / CTA“).
+- CTA-Typ wechselt: **merken** (Checklisten, Angebote) · **teilen** („Schick das jemandem mit …“) · **folgen** (bei Themen, die man nicht speichert).
+- Auf dem Bildschirm steht der Schluss-Satz als nachtgrüne Pille, Akzentwort in Mint, mit Icon.
+- **Ausblick** auf die Folge vom nächsten Tag, immer laut Serienplan („Morgen: …“), 2–5 s, mit großer Zahl oder großem Wort.
+- Badge „Folge x/y“ + Fortschrittsleiste (Breite = x/y).
+- Jeden Tag ein Post. Sonntags abends kommt das Extra „Probier's selbst (Website)“ dazu.
+
+---
+
+## 7. Timeline-Aufbau (GSAP)
+
+- Eine HTML-Seite, **eine** `gsap.timeline({paused:true})`, registriert in `window.__timelines = [tl]`.
+- `window.__seek(t)` setzt die Zeit und alle Zähler, Clip-Frames und die Körnung (siehe Vorlage). Gerendert wird nur über `__seek`, ohne Echtzeit und ohne `requestAnimationFrame`.
+- Startzustände per CSS setzen (`display:none` für alles, was später kommt). `fromTo` mit `immediateRender:false`, wenn es erst später startet.
+- **Bild 0 = Hook:** Kicker, Badge, Zeile A und der Plan sind bei t=0 sichtbar.
+- Szenenwechsel als harte Schnitte oder Masken (Kreis-Wipe, Inset-Wipe). **Keine Fades.**
+- Mindestens 3 Einflug-Typen: `inRise`, `inDrop`, `inSlam`, `inSqueeze`, `serIn`, raus mit `outUp` oder `outFall` (Werte in MACHART-REGELN.md §4).
+- Hintergrund bewegt sich immer: 2 Mint-Blobs, Raster driftet, Lichtstreifen, Körnung springt, Geister-Zahl je Szene.
+- Text-Sicherheitszone: x 70–1010, y 220–1540.
+
+**Szenen-Raster (Vorlage, ~33 s):**
+1. Hook (0 s): „NUR SÜDEN?“ + „falsch gedacht.“, Plan in Totale
+2. Problem-Zahl im Vollbild: „−20 %“ zählt hoch, Balken Süd vs. Ost-West, Quelle
+3. Lösungsgrafik: Kreis-Wipe auf den Plan, Sonne Ost→West, Licht wandert, Module fallen aufs Dach, Labels, Zähler
+4. Foto/Clip im weißen Rahmen (Kreis-Öffnung) + Pille
+5. Zweite Zahl im Vollbild („> 30 ct“) + Quelle
+6. Vorher/Nachher-Wischer mit Mint-Linie (24 → 46 Module)
+7. Liste „ALSO:“ + 3 nummerierte Pillen, jede exakt auf das gesprochene Wort
+8. Ausblick: „MORGEN · … · 2/16“, großes Wort, Neugier-Zeile
+9. Schluss-Satz-Pille
+10. **Stempel 2,0 s:** Schleier zieht hoch, Pille fällt aus scale 2,6 / −12° auf 1 / −4°, Stauchen, Ring-Druckwelle, Bild wackelt 6× um 12 px. Claim-Ton bei t0+0,15, Stempel-Geräusch bei t0+0,43.
+11. **Loop:** zurück auf den Zustand von Bild 0, sodass das letzte Bild Bild 0 entspricht.
+
+---
+
+## 8. Ton: Sound-Logo, Effekte, Musik
+
+- **Sound-Logo:** Strom-Summen `sfx/logo.wav` bei 0,0 s, −14 dB.
+- **Feste Effekt-Bibliothek** `sfx/` (nie neu erzeugen), feste Pegel: `slam` −16 · `wisch` −20 · `pop` −18 · `tick` (Zähler) −20 · `stempel` −8 dB. Max. 1 Effekt pro 0,3 s, nichts lauter als −8 dB, die Stimme bleibt vorne.
+- Mix siehe `mix.py`: adelay + volume je Effekt, amix, danach auf **−14 LUFS ±1, True Peak ≤ −1,5 dBTP** bringen (Gain + `alimiter` mit `level=0`, dann messen).
+- **Musik:** nur rechtefrei mit Gewerberecht (z. B. eigener Suno-Track mit Bezahl-Abo). Chart-Songs aus den Apps sind verboten. Pegel −9 dB mit Ducking unter der Stimme. *Quelle noch offen, das entscheidet Jannik.*
+
+---
+
+## 9. Higgsfield-Budget
+
+- **Max. 25 Credits pro Reel**, Fotos + Clips zusammen.
+- Bild: `seedream_5_5` 9:16 = 1,5 Credits. Clip: `happy_wan` 5 s, 720p, 9:16, `generate_audio:false` = 10 Credits.
+- Typisch: 1 KI-Plan + 1–2 Fotos + 1–2 Clips. Clips und Fotos aus früheren Reels wiederverwenden, wo sie passen.
+- Clips als Einzelbilder (`ffmpeg -i clip.mp4 clip/%04d.jpg`) einbinden und per `__seek` frame-genau tauschen.
+
+---
+
+## 10. Render-Pipeline
+
+Voraussetzungen: Node 18+, `puppeteer-core`, Google Chrome, ffmpeg, Python 3.
+
+```
+cd reels/reelNN-thema
+python3 build.py                                   # index.html erzeugen
+node render.js "$PWD/index.html" "$PWD/out" stills 0,3,8,15,22,28,31.5   # Standbilder prüfen
+node render.js "$PWD/index.html" "$PWD/out" full <DAUER_S>               # alle Frames
+python3 mix.py                                     # mix.wav (Zeiten oben in mix.py anpassen)
+ffmpeg -framerate 30 -i out/frames/%05d.jpg -i mix.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest ../wattkumpel-reelNN-thema.mp4
+ffmpeg -i ../wattkumpel-reelNN-thema.mp4 -af loudnorm=print_format=summary -f null -   # Lautheit messen
+```
+
+`render.js` braucht den Chrome-Pfad (`/usr/bin/google-chrome`, auf dem Mac `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`). Pfade in `build.py` sind relativ.
+
+---
+
+## 11. Abnahme-Checkliste (vor jeder Abgabe)
+
+- [ ] 1080×1920, 30 fps, Dauer 28–42 s, Tonspur vorhanden (ffprobe)
+- [ ] Bild 0 zeigt den Hook mit Text, letztes Bild entspricht Bild 0 (Loop)
+- [ ] Jede Zahl stimmt mit der Quelle überein, und die Quelle steht im Bild
+- [ ] KI-Plan geprüft (Norden, Dachachse, keine Schrift, keine Fehler), Module liegen auf dem Dach und nicht auf Kaminen
+- [ ] Kein Text abgeschnitten, nichts außerhalb der Sicherheitszone, keine Überlappungen
+- [ ] Mindestens 3 Einflug-Typen, keine Fades, Hintergrund bewegt sich durchgehend
+- [ ] Stimme ohne Füllwörter, Text synchron zu den Wort-Zeitmarken
+- [ ] Badge, Ausblick und Schluss-Satz stimmen mit dem Serienplan überein
+- [ ] Stempel 2,0 s + Claim + Stempel-Geräusch, Sound-Logo bei 0 s
+- [ ] −14 LUFS ±1, True Peak ≤ −1,5 dBTP
+- [ ] Higgsfield-Credits ≤ 25 für dieses Reel (notieren)
+- [ ] KI-Hinweis im Bild; beim Posten den KI-Schalter in der App setzen
+- [ ] 4 Standbilder angesehen (Anfang, Mitte, Stempel, Ende)
+
+---
+
+## 12. Übergabe an ein externes Tool
+
+Der Projektordner liegt in Claude und ist **von außen nicht direkt erreichbar**. Wege, ihn einem anderen Tool zu geben:
+
+1. **Privates GitHub-Repo (empfohlen):** Claude legt das Repo an und pusht `reels/` hinein. ChatGPT/Codex bekommt Zugriff über die GitHub-Verbindung, und Änderungen sind versioniert.
+2. **Google Drive:** Ordner als ZIP in Drive ablegen. Das andere Tool liest ihn über die Drive-Verbindung. Nachteil: kein Abgleich zurück.
+3. **Manuell:** Dateien aus der Projekt-Bibliothek herunterladen und dort hochladen.
+
+Für das andere Tool gilt: diese Datei zuerst lesen, dann den Serienplan, dann `reel01-neu/` als Vorlage kopieren.
