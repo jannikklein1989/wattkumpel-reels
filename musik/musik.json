@@ -2,7 +2,7 @@
   "quelle": "ElevenLabs Music (eleven_music_v2_5), erzeugt 18.12.2026 im Starter-Abo",
   "lizenz": "Starter: online + offline kommerziell erlaubt (außer Film, TV, Radio, Studio-Games); nur Einzelperson; kein Streaming-Vertrieb der Musik selbst; keine Namensnennung nötig; Download max. 30 Min./Monat. Quelle: https://elevenlabs.io/eleven-music-model-specific-terms",
   "hinweis": "Bei Wechsel auf Firma/GmbH mit Mitarbeitern Abo-Stufe prüfen (Starter = Individual Use Only). KI-Kennzeichnung der Plattformen beachten (Terms §4.4).",
-  "mix": "Musik ca. 8 LU unter der Stimme, sanftes Sidechain-Ducking (ratio 2) unter Stimme, Gesamt −14,5 LUFS, TP ≤ −1,5 dB. Skript: reel01-neu/music_mix.py",
+  "mix": "Musik mit EQ, 6 LU unter der Stimme gemessen mit Hochpass 300 Hz (Handy), sanftes Ducking (ratio 2), Effekte vorerst aus unter Stimme, Gesamt −14,5 LUFS, TP ≤ −1,5 dB. Skript: reel01-neu/music_mix.py",
   "varianten": ["1-dark-rnb (85 BPM)", "2-lofi-trap (90 BPM)", "3-deep-house (118 BPM)", "4-ambient-elektro (100 BPM)", "5-dark-alt-rnb (75 BPM)"],
   "kosten": "6 × 285 ElevenLabs-Credits (1 Fehlversuch Deep House, ggf. nicht berechnet)"
 }
