@@ -104,6 +104,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
   - Offen sagen, wenn etwas nicht passt: „Manchmal lohnt es sich auch nicht. Gut zu wissen, bevor du unterschreibst.“ Das gehört in jedes Reel, in dem es zutrifft.
   - Den Zuschauer selbst entscheiden lassen: „rechnen lassen“, „prüfen“, „schauen“ statt „kauf“, „hol dir“, „sichere dir“.
   - Keine Dringlichkeit, keine Preise als Lockmittel, keine Herstellernamen als Empfehlung ohne Beleg.
+  - **Hook vs. Ton:** Der Hook (0–2 s) darf zuspitzen, muss aber wahr oder als Frage formuliert sein und spätestens bis Sekunde 8 aufgelöst werden (Hooks: Serienplan, Spalte „Hook NEU“). Ab Sekunde 3 gilt der ruhige, ehrliche Ton.
 - Kurze Sätze (max. ~12 Wörter), 55–80 Wörter für 30–45 s.
 - Tags sparsam: nur `[short pause]` vor Ausblick und vor Schluss-Satz.
 - Aufbau: Hook → Problem-Zahl → Lösung → 3 Schritte → Ausblick („Morgen: …“ laut Serienplan) → Schluss-Satz.
