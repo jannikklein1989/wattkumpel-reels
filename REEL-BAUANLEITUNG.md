@@ -1,4 +1,4 @@
-# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v6)
+# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v7)
 
 Diese Anleitung gilt für jedes Tool und jede KI, die Reels für dieses Projekt baut. Sie reicht ohne Rückfragen. Wenn eine Regel fehlt oder unklar ist: nicht raten, sondern Jannik fragen.
 
@@ -28,10 +28,10 @@ reels/
 │   ├─ assets/img1.png, img2.png ← wiederverwendbare KI-Fotos (Haus, Küche)
 │   ├─ voice.mp3               ← Stimme, schon auf 1,12× beschleunigt
 │   ├─ claim3.mp3              ← PFLICHT-Schluss „Dein Wattkumpel. Ehrlich gerechnet.“ (Jasin, 1,12×, 2,59 s)
-│   ├─ voice2.mp3              ← Stimme Reel 1 v6 (neuer Ton)
+│   ├─ voice3.mp3              ← Stimme Reel 1 v7
 │   └─ claim.mp3, claim2.mp3   ← veraltet
 ├─ stiltest/                   ← Stiltests A/B (nur Referenz)
-└─ wattkumpel-reel01-ostwest-v6.mp4   ← aktuelle Referenz (neuer Ton, „Dein Wattkumpel. Ehrlich gerechnet.“)
+└─ wattkumpel-reel01-ostwest-v7.mp4   ← aktuelle Referenz (Einstieg mit Kontext, präzise Sätze, Destatis-Quelle, 49 s)
 ```
 
 Neues Reel = neuer Ordner `reels/reelNN-<thema>/`, Inhalt von `reel01-neu/` kopieren, dann anpassen.
@@ -82,10 +82,10 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 ## 4. Datenregeln (Pflicht)
 
 1. **Keine Zahl ohne Quelle.** Jede Zahl im Bild oder im Sprechtext braucht eine belegte Quelle, und die Quelle steht klein im Bild.
-2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, BDEW-Strompreisanalyse, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
-3. Belegte Werte (Stand 18.12.2026, v6):
+2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, Destatis (Strompreise), Bundesnetzagentur, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
+3. Belegte Werte (Stand 18.12.2026, v7):
    - PVGIS 5.3, 30° Neigung, 1 kWp, 14 % Verluste, in kWh/kWp/Jahr: Hamburg Süd 979 / Ost 798 / West 784 · Frankfurt 1.074 / 883 / 863 · München 1.130 / 907 / 905. Ost-West liegt damit **19–20 % unter Süd**.
-   - BDEW 10/2026: Haushaltsstrom im Schnitt **37,3 ct/kWh** (3.500 kWh/Jahr).
+   - Destatis 1. Hj. 2026: Haushaltsstrom im Schnitt **37,97 ct/kWh** (BNetzA Monitoringbericht 2026, Stichtag 1.4.2026: 37,96 ct/kWh).
 4. **Keine unbelegten Behauptungen** wie „dauert 10 Minuten“ oder „spart 2.000 €“. Lieber weglassen.
 5. **Hersteller-Folgen:** gute Hersteller hervorheben, andere nicht schlechtreden. Nur belegte Muster mit Quelle.
 6. **„Probier's selbst (Website)“-Folgen** erst bauen, wenn das Feature live ist. Nur echte Screen-Recordings, keine abweichenden Mockups.
@@ -94,6 +94,10 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 ---
 
 ## 5. Stimme und Skript
+
+- **EINSTIEG MIT KONTEXT (Jannik 18.12., 15:33):** Wer das Reel zufällig sieht, muss im ersten Satz wissen, worum es geht. Immer Thema + Gegenstand nennen: „Ost-West-Dach bei einer PV-Anlage? Lohnt sich nicht, heißt es oft.“ statt „Ost-West lohnt sich nicht?“. Hook-Text im Bild genauso („PV AUF OST-WEST: / LOHNT SICH NICHT?“).
+- **Präzise, nicht abgehackt:** Jede Aussage kurz, aber vollständig und genau (wer, was, im Vergleich zu was). Ein Satz reicht, wenn er präzise ist. Beispiel: „Eine Ost-West-Anlage bringt rund zwanzig Prozent weniger Ertrag als eine Anlage nach Süden.“ Auch der Ausblick ist ein ganzer Gedanke („Morgen rechne ich NRW durch: Wie viel Solarstrom bringt ein Dach dort wirklich?“).
+- **Länge:** Standard 35–55 s (Fallserie Müller und „Kumpel rechnet nach“ 50–70 s), Hook trotzdem in den ersten 2 s.
 
 - ElevenLabs, Modell `eleven_v4`, Stimme **Jasin** `k3kyDWWXxmwnxRm4FoHH`, 1 Take.
 - Danach mit ffmpeg auf **1,12×** beschleunigen: `ffmpeg -i raw.mp3 -af atempo=1.12 voice.mp3`. Die Wort-Zeitmarken von ElevenLabs werden **durch 1,12 geteilt**, das sind dann die Szenen-Timings.
@@ -111,6 +115,14 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 - **FESTE REGEL (Jannik 18.12.): Jedes Reel endet gesprochen mit „Dein Wattkumpel. Ehrlich gerechnet.“** Datei `claim3.mp3` (Jasin, 1,12×, 2,59 s; „Wattkumpel“ ab 0,36 s, „Ehrlich“ ab 1,41 s). Fest, nicht neu erzeugen, nicht ins Skript schreiben, nicht umformulieren. (Auf dem Stempel steht weiter nur „EHRLICH GERECHNET.“ + Logo.)
 
 ---
+
+## 5b. Quellen (Jannik 18.12., 15:39, PFLICHT)
+
+- **Jedes Reel ist mit Daten belegt. Nichts ausdenken.** Gibt es für eine Zahl keine unabhängige Quelle, wird die Aussage zur Frage oder fliegt raus.
+- **Nur unabhängige Quellen**, die nichts verkaufen: Fraunhofer ISE / Energy-Charts, HTW Berlin (Unabhängigkeitsrechner, Stromspeicher-Inspektion), PVGIS (EU-Kommission, JRC), DWD, Verbraucherzentrale, Bundesnetzagentur, Destatis, KfW/BAFA, Stiftung Warentest, ADAC, Kiwa PVEL, Gesetzestexte.
+- **Nicht als Quelle:** Hersteller, Installateure, Vertriebe, Vergleichsportale, **Verbände (auch BDEW, BSW)**.
+- Quelle klein im Bild bei jeder Zahl (`QUELLE: …, Stand`). Im Serienplan Spalte „Beleg geprüft?“ vor dem Posten auf „ja“ (Link + Stand-Datum notieren).
+- Reel 1: Ertrag Ost-West vs. Süd = PVGIS (EU-Kommission, JRC); Strompreis = Destatis, Ø 37,97 ct/kWh im 1. Halbjahr 2026 (https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_345_61243.html). „Fast doppelt so viele Module“ = einfache Geometrie (2 Dachseiten statt 1), keine externe Zahl.
 
 ## 6. CTA- und Serienregeln
 

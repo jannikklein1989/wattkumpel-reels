@@ -21,7 +21,7 @@ pvL,nL=grid(L0+6,RID-6,'L'); pvR,nR=grid(RID+6,R1-6,'R')
 print('panels',nL,nR)
 K=1.12
 w=lambda t: round(t/K,3)
-TT=dict(falsch=w(1.92),klar=w(3.6),zwanzig=w(4.48),aber=w(7.04),morgens=w(8.08),abends=w(8.96),genau=w(10.08),und=w(12.56),dreissig=w(14.48),plus=w(15.92),doppelt=w(17.76),also=w(19.28),beide=w(20.08),schauen=w(22.16),ertrag=w(24.08),manchmal=w(26.08),morgen=w(30.72),nrw=w(31.52),staunen=w(33.12),schick=w(35.43),vend=w(37.44))
+TT=dict(falsch=w(4.96),klar=w(6.72),zwanzig=w(9.2),aber=w(12.88),morgens=w(13.84),abends=w(14.64),genau=w(15.8),und=w(18.72),dreissig=w(21.52),plus=w(23.0),doppelt=w(25.41),also=w(28.6),beide=w(29.56),schauen=w(31.32),ertrag=w(33.84),manchmal=w(36.0),morgen=w(40.8),nrw=w(41.84),staunen=w(46.56),schick=w(49.04),vend=w(50.96))
 ST=TT['vend']+0.35   # stamp start
 DUR=round(ST+3.0+0.35,2)
 print(TT,ST,DUR)
@@ -103,8 +103,8 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 
 <!-- HEADERS -->
 <div class="k" id="kick">MYTHOS ODER WAHRHEIT?</div><div class="badge">1/14</div><div class="prog"><i></i></div>
-<div class="hl" id="h1"><span class="m"><span>NUR SÜDEN?</span></span></div>
-<div class="sl" id="s1"><span class="m"><span>stimmt nicht <em>ganz.</em></span></span></div>
+<div class="hl" id="h1" style="font-size:82px"><span class="m"><span>PV AUF OST-WEST:<br>LOHNT SICH NICHT?</span></span></div>
+<div class="sl" id="s1" style="top:420px"><span class="m"><span>stimmt so nicht <em>ganz.</em></span></span></div>
 <div class="hl" id="h3a"><span class="m"><span>ABER.</span></span></div>
 <div class="hl" id="h3"><span class="m"><span>MORGENS</span></span></div>
 <div class="sl" id="s3"><span class="m"><span>und <em>abends</em> Strom.</span></span></div>
@@ -120,12 +120,12 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 <div class="cap" style="top:780px;font-size:96px"><em>Ertrag.</em></div>
 <div class="barl" style="top:1000px;font-size:44px">SÜD</div><div class="bar" id="barS" style="top:1060px;width:840px;height:110px;background:#062118"></div>
 <div class="barl" style="top:1210px;font-size:44px;color:#17955A">OST-WEST</div><div class="bar" id="barO" style="top:1270px;width:683px;height:110px;background:#3DDC97"></div>
-<div class="src" style="top:1440px">QUELLE: PVGIS (EU)</div></div>
+<div class="src" style="top:1440px">QUELLE: PVGIS (EU-KOMMISSION, JRC)</div></div>
 
 <!-- NUMBER 5 -->
 <div id="n5"><div class="big" style="top:560px"><small>&gt;</small><span id="n5v">0</span><small> ct</small></div>
 <div class="cap" style="top:920px;font-size:96px">pro <em>kWh.</em></div>
-<div class="src" style="top:1440px">QUELLE: BDEW 10/2026</div></div>
+<div class="src" style="top:1440px">QUELLE: DESTATIS, 1. HALBJAHR 2026</div></div>
 
 <!-- STEPS -->
 <div id="steps">
@@ -139,7 +139,7 @@ html,body{{margin:0;width:1080px;height:1920px;background:#062118;overflow:hidde
 <!-- AUSBLICK -->
 <div id="aus"><div class="kick" style="top:470px;font-size:64px" id="ausk">MORGEN:</div>
 <div class="big" style="top:620px;font-size:250px" id="nrw">NRW.</div>
-<div class="cap" style="top:960px" id="ausc">da staunen sogar <em>Monteure.</em></div></div>
+<div class="cap" style="top:960px" id="ausc">Wie viel Strom bringt<br>ein Dach dort <em>wirklich?</em></div></div>
 
 <!-- OUTRO -->
 <div class="out" id="out" style="top:640px">Schick das jemandem mit <em>Ost-West-Dach.</em> ↗</div>
@@ -228,7 +228,7 @@ tl.fromTo('#p4',{{yPercent:30,opacity:0}},{{yPercent:0,opacity:1,duration:.7,eas
 hide('#steps,#h7',T.morgen); show('#aus',T.morgen); tl.set('#ghost',{{textContent:'2/16'}},T.morgen).set('#ausc',{{clipPath:'inset(0 100% 0 0)'}},0);
 tl.from('#ausk',{{yPercent:60,opacity:0,duration:.5,ease:'expo.out'}},T.morgen)
   .from('#nrw',{{yPercent:30,opacity:0,duration:.6,ease:'expo.out'}},T.nrw-.1);
-serIn('#ausc',T.staunen);
+serIn('#ausc',T.nrw+1.3);
 // S9 Schluss-Satz
 outFall('#aus',T.schick-.35); hide('#aus',T.schick-.04); show('#out',T.schick-.1); tl.from('#out',{{yPercent:40,opacity:0,duration:.6,ease:'expo.out'}},T.schick-.1);
 // S10 Stempel
