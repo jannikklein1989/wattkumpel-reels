@@ -1,4 +1,4 @@
-# Reel-Bauanleitung wattkumpel (Stand 18.12.2026)
+# Reel-Bauanleitung wattkumpel (Stand 18.12.2026, v3)
 
 Diese Anleitung gilt für jedes Tool und jede KI, die Reels für dieses Projekt baut. Sie reicht ohne Rückfragen. Wenn eine Regel fehlt oder unklar ist: nicht raten, sondern Jannik fragen.
 
@@ -29,7 +29,7 @@ reels/
 │   ├─ voice.mp3               ← Stimme, schon auf 1,12× beschleunigt
 │   └─ claim.mp3               ← Stempel-Claim „Ehrlich gerechnet.“ (1,12×)
 ├─ stiltest/                   ← Stiltests A/B (nur Referenz)
-└─ wattkumpel-reel01-ostwest-v2.mp4   ← abgenommene Referenz-Fassung
+└─ wattkumpel-reel01-ostwest-v3.mp4   ← aktuelle Referenz (ruhiger, große Wörter, Logo im Stempel)
 ```
 
 Neues Reel = neuer Ordner `reels/reelNN-<thema>/`, Inhalt von `reel01-neu/` kopieren, dann anpassen.
@@ -54,7 +54,7 @@ Fertige Datei: `reels/wattkumpel-reelNN-<thema>.mp4`.
 | Quelle | Unbounded 500, 18 px, Grau `#7a8a80`, klein im Bild, immer wenn eine Zahl gezeigt wird |
 | KI-Hinweis | kleine Pille „KI-ILLUSTRATION“ / „KI-CLIP“ im Bild |
 | Fotos/Clips | im Fenster mit weißem Rand (abgerundet 40 px), nie randlos |
-| Stempel | Mint-Pille „EHRLICH GERECHNET.“ auf nachtgrünem Schleier |
+| Stempel | Logo (negativ) + Mint-Pille „EHRLICH GERECHNET.“ auf nachtgrünem Schleier |
 
 Fremde Farben, Schriften, Logos oder Slogans (auch aus dem Machart-Beispiel) sind verboten.
 
@@ -81,7 +81,7 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 
 1. **Keine Zahl ohne Quelle.** Jede Zahl im Bild oder im Sprechtext braucht eine belegte Quelle, und die Quelle steht klein im Bild.
 2. Quellen: PVGIS-API (EU, `re.jrc.ec.europa.eu/api/v5_3/PVcalc`, nur serverseitig), DWD Open Data, BDEW-Strompreisanalyse, Landesrecht und Förderdatenbanken. Platzhalter `[X]` im Serienplan immer frisch berechnen.
-3. Belegte Werte (Stand 18.12.2026):
+3. Belegte Werte (Stand 18.12.2026, v3):
    - PVGIS 5.3, 30° Neigung, 1 kWp, 14 % Verluste, in kWh/kWp/Jahr: Hamburg Süd 979 / Ost 798 / West 784 · Frankfurt 1.074 / 883 / 863 · München 1.130 / 907 / 905. Ost-West liegt damit **19–20 % unter Süd**.
    - BDEW 10/2026: Haushaltsstrom im Schnitt **37,3 ct/kWh** (3.500 kWh/Jahr).
 4. **Keine unbelegten Behauptungen** wie „dauert 10 Minuten“ oder „spart 2.000 €“. Lieber weglassen.
@@ -114,6 +114,13 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 
 ---
 
+## 6b. Lesbarkeit und Tempo (Jannik 18.12., 13:40, gilt vor MACHART-REGELN)
+
+- **Ruhiger animieren:** Einflüge 0,65–0,8 s (statt 0,3–0,5 s), Raus 0,35 s. Jeder Text steht nach dem Einflug mindestens 1,2 s ruhig da.
+- **Wenig Text, große Wörter:** pro Szene nur Zeile A (Unbounded, groß) und optional Zeile B (Fraunces, 1–3 Wörter, mind. 88 px). Keine erklärenden Nebensätze und keine Kleintexte wie Beschriftungen mit Einheiten oder Untertitel-Zeilen.
+- **Erklären per Animation:** Balken, Zähler, Module, Sonne, Wischer zeigen den Rest. Labels im Plan sind höchstens ein Wort (z. B. „OST“ / „WEST“).
+- **Einzige erlaubte Kleinschrift:** die Quelle, so kurz wie möglich („QUELLE: PVGIS (EU)“), dazu Kicker, Badge und KI-Hinweis.
+
 ## 7. Timeline-Aufbau (GSAP)
 
 - Eine HTML-Seite, **eine** `gsap.timeline({paused:true})`, registriert in `window.__timelines = [tl]`.
@@ -135,14 +142,14 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 7. Liste „ALSO:“ + 3 nummerierte Pillen, jede exakt auf das gesprochene Wort
 8. Ausblick: „MORGEN · … · 2/16“, großes Wort, Neugier-Zeile
 9. Schluss-Satz-Pille
-10. **Stempel 2,0 s:** Schleier zieht hoch, Pille fällt aus scale 2,6 / −12° auf 1 / −4°, Stauchen, Ring-Druckwelle, Bild wackelt 6× um 12 px. Claim-Ton bei t0+0,15, Stempel-Geräusch bei t0+0,43.
+10. **Stempel 2,0 s mit Logo:** Schleier zieht hoch, **Logo (kombi-gestapelt, negativ, `logo.svg`) poppt oben ein**, Pille fällt aus scale 2,6 / −12° auf 1 / −4°, Stauchen, Ring-Druckwelle, Bild wackelt 6× um 12 px. Claim-Ton bei t0+0,15, Stempel-Geräusch bei t0+0,43.
 11. **Loop:** zurück auf den Zustand von Bild 0, sodass das letzte Bild Bild 0 entspricht.
 
 ---
 
 ## 8. Ton: Sound-Logo, Effekte, Musik
 
-- **Sound-Logo:** Strom-Summen `sfx/logo.wav` bei 0,0 s, −14 dB.
+- **Sound-Logo:** bei 0,0 s, −14 dB. Neues Logo (1,8–2,4 s, deutlich hörbar) wird gerade ausgewählt, Kandidaten in `soundlogo/`. Bis dahin `sfx/logo.wav`.
 - **Feste Effekt-Bibliothek** `sfx/` (nie neu erzeugen), feste Pegel: `slam` −16 · `wisch` −20 · `pop` −18 · `tick` (Zähler) −20 · `stempel` −8 dB. Max. 1 Effekt pro 0,3 s, nichts lauter als −8 dB, die Stimme bleibt vorne.
 - Mix siehe `mix.py`: adelay + volume je Effekt, amix, danach auf **−14 LUFS ±1, True Peak ≤ −1,5 dBTP** bringen (Gain + `alimiter` mit `level=0`, dann messen).
 - **Musik:** nur rechtefrei mit Gewerberecht (z. B. eigener Suno-Track mit Bezahl-Abo). Chart-Songs aus den Apps sind verboten. Pegel −9 dB mit Ducking unter der Stimme. *Quelle noch offen, das entscheidet Jannik.*
