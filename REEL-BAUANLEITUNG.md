@@ -97,7 +97,8 @@ Modern digital landscape architecture plan rendering, strict orthographic top-do
 
 - **EINSTIEG MIT KONTEXT (Jannik 18.12., 15:33):** Wer das Reel zufällig sieht, muss im ersten Satz wissen, worum es geht. Immer Thema + Gegenstand nennen: „Ost-West-Dach bei einer PV-Anlage? Lohnt sich nicht, heißt es oft.“ statt „Ost-West lohnt sich nicht?“. Hook-Text im Bild genauso („PV AUF OST-WEST: / LOHNT SICH NICHT?“).
 - **Präzise, nicht abgehackt:** Jede Aussage kurz, aber vollständig und genau (wer, was, im Vergleich zu was). Ein Satz reicht, wenn er präzise ist. Beispiel: „Eine Ost-West-Anlage bringt rund zwanzig Prozent weniger Ertrag als eine Anlage nach Süden.“ Auch der Ausblick ist ein ganzer Gedanke („Morgen rechne ich NRW durch: Wie viel Solarstrom bringt ein Dach dort wirklich?“).
-- **Länge:** Standard 35–55 s (Fallserie Müller und „Kumpel rechnet nach“ 50–70 s), Hook trotzdem in den ersten 2 s.
+- **Länge (Stand Serienplan 19.12., IG-viral-Prüfung):** Standard 50–60 s, Müller und „Kumpel rechnet nach“ 60–75 s, Endcard max. 10 % der Länge. Hook trotzdem in den ersten 2 s.
+- **Hook zweigeteilt:** gesprochen = ganzer erster Satz mit Kontext (Serienplan-Spalte „Hook gesprochen“); im Bild = knappe Pille, max. 6 Wörter, ab Sekunde 0 („Hook im Bild“). Keine Zahl im Hook → Zahl spätestens in Szene 2. Auflösung bis ca. Sekunde 25. Vor dem Claim eine echte Frage an die Community. Das erste Bild bewegt sich schon (Kamerafahrt, kein KI-Video). Details: Spalten „Formel (IG-viral)“ und „Prüfbefund IG-viral“, Swipe-File `serienplan/swipe-file.md`.
 
 - ElevenLabs, Modell `eleven_v4`, Stimme **Jasin** `k3kyDWWXxmwnxRm4FoHH`, 1 Take.
 - Danach mit ffmpeg auf **1,12×** beschleunigen: `ffmpeg -i raw.mp3 -af atempo=1.12 voice.mp3`. Die Wort-Zeitmarken von ElevenLabs werden **durch 1,12 geteilt**, das sind dann die Szenen-Timings.
